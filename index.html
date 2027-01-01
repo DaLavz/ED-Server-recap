@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Server Awards 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Bricolage Grotesque',system-ui,sans-serif;background:var(--bg);color:var(--fg);height:100dvh;display:flex;flex-direction:column;padding:16px;overflow:hidden;transition:background .5s,color .5s;text-align:center}
+#bars{display:flex;gap:3px}#bars i{flex:1;height:5px;border-radius:3px;background:currentColor;opacity:.25}#bars i.on{opacity:1}
+main{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;position:relative;z-index:1}
+#in{margin:auto;width:100%;max-width:640px;display:flex;flex-direction:column;align-items:center;gap:20px;padding:16px 0}
+#in>*{animation:rise .5s cubic-bezier(.2,1.4,.4,1) backwards}#in>:nth-child(2){animation-delay:.12s}#in>:nth-child(3){animation-delay:.24s}#in>:nth-child(4){animation-delay:.36s}
+@keyframes rise{from{opacity:0;transform:translateY(40px) rotate(3deg)}}
+.emoji{font-size:clamp(4rem,18vw,8rem);line-height:1}
+h1{font-size:clamp(2.4rem,10vw,5rem);font-weight:800;line-height:.95;overflow-wrap:anywhere}
+h2{font-size:clamp(2rem,9vw,4rem);background:var(--fg);color:var(--bg);padding:8px 24px;border-radius:16px;rotate:-2deg;max-width:100%;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.chips span{border:3px solid;border-radius:30px;padding:6px 16px;font-size:1.2rem}
+button{font-family:inherit;font-weight:800;font-size:1.1rem;padding:12px 24px;border:3px solid currentColor;border-radius:40px;background:none;color:inherit;cursor:pointer}
+button:disabled{opacity:.4}nav{display:flex;justify-content:space-between;position:relative;z-index:1}
+.bit{position:fixed;top:-20px;width:10px;height:16px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){#in>*{animation:none}.bit{display:none}}
+#ed{position:fixed;inset:0;z-index:9;background:#fff;color:#1b1340;overflow:auto;padding:16px;display:none;text-align:left}
+#ed>*{max-width:720px;margin:0 auto 10px}input{font:inherit;padding:9px;border:2px solid #998fc4;border-radius:8px;min-width:0;width:100%}
+.row{display:grid;grid-template-columns:64px 1fr auto;gap:6px;border-bottom:2px solid #ddd;padding-bottom:12px}.row .n{grid-column:1/-1}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+</style></head><body>
+<div id="bars"></div><main><div id="in"></div></main>
+<nav><button id="back">Back</button><button id="edit">Admin</button><button id="next">Next</button></nav>
+<div id="ed"></div>
+<script>
+/* EDIT HERE. Put nominees between the quotes, separated by commas.
+   The FIRST name is the winner: "Winner, Second, Third" */
+let SERVER="Our Server";
+let AWARDS=[
+["🕯️","Gooner of the year",""],
+["🌈","Gay of the year",""],
+["🥲","Victim of the year",""],
+["🧠","Dumbass of the year",""],
+["🗣️","Yapper of the year",""],
+["🐺","Furry of the year",""],
+["👀","Futa lover of the year",""],
+["🦶","Feet lover of the year",""],
+["👑","Black man of the year",""],
+["☕","White woman of the year",""],
+["🫃","Pregnant man of the year",""],
+["📣","Special mention",""],
+["👵","Granny of the year",""],
+["😤","Hater of the year",""],
+["💣","Out of pocket terrorist of the year",""],
+["🏆","The Tofer award",""],
+["🎲","Game night disaster award",""],
+["🤥","Lying ahh of the year",""],
+["💯","Reactor of the year",""],
+["👬","Gay couple of the year",""],
+["👭","Lesbian couple of the year",""],
+["🫡","Dictator of the year",""],
+["🎨","Artist of the year",""]
+];
+/* END OF EDITING */
+const C=[['#2b1a6b','#ffd23f'],['#ff5d8f','#2a0a18'],['#ffd23f','#2b1a6b'],['#5ee6b5','#06382a'],['#ff7a3d','#240d00'],['#8fd3ff','#0b2545']];
+const $=id=>document.getElementById(id);let last,i=0,timer;
+const names=a=>a[2].split(',').map(s=>s.trim()).filter(Boolean);
+function el(t,text,parent=$('in'),cls){const e=document.createElement(t);e.textContent=text;if(cls)e.className=cls;parent.append(e);return e}
+function confetti(){for(let k=0;k<90;k++){const b=el('b','',document.body,'bit');b.style.cssText=`left:${Math.random()*100}%;background:${C[k%6][0]==C[i%6][0]?'#fff':C[k%6][0]};animation-duration:${1.5+Math.random()*2}s`;setTimeout(()=>b.remove(),3600)}}
+function draw(){
+ clearInterval(timer);const[bg,fg]=C[i%6];document.body.style.setProperty('--bg',bg);document.body.style.setProperty('--fg',fg);
+ $('bars').replaceChildren();for(let k=0;k<=last;k++)el('i','',$('bars'),k<=i?'on':'');
+ $('in').replaceChildren();$('back').disabled=!i;$('next').disabled=i==last;
+ if(!i){el('div','🏆',undefined,'emoji');el('h1',`${SERVER} Awards 2026`);el('p',`${AWARDS.length} awards. No refunds.`);el('button','Start the show').onclick=()=>go(1);return}
+ if(i==last){el('h1','That’s a wrap');const w=el('div','',undefined,'chips');AWARDS.forEach(a=>el('span',`${a[0]} ${names(a)[0]||'TBA'}`,w).title=a[1]);el('button','Watch again').onclick=()=>go(-last);confetti();return}
+ const a=AWARDS[i-1],n=names(a);el('div',a[0],undefined,'emoji');el('h1',a[1]);
+ const box=el('div','',undefined,'chips');[...n].sort().forEach(x=>el('span',x,box));
+ const btn=el('button',n.length?'Reveal the winner':'Winner to be announced');btn.disabled=!n.length;
+ btn.onclick=()=>{btn.disabled=true;const roll=el('h2','');let t=0;
+  timer=setInterval(()=>{roll.textContent=n[t%n.length];if(++t>18){clearInterval(timer);roll.textContent=n[0];btn.remove();box.remove();confetti()}},100)}
+}
+function go(d){const j=Math.max(0,Math.min(last,i+d));if(j!=i){i=j;draw()}}
+$('back').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+addEventListener('keydown',e=>{if($('ed').style.display=='block')return;if(e.key=='ArrowRight')go(1);if(e.key=='ArrowLeft')go(-1)});
+const KEY='awards-draft',PASS='ilovepeace'; /* change the passcode here */
+function apply(d){SERVER=d.server;AWARDS=d.awards;last=AWARDS.length+1;i=0;draw()}
+function openEditor(){
+ const ed=$('ed');ed.replaceChildren();ed.style.display='block';clearInterval(timer);
+ const input=(v,hint,p,cls)=>{const e=el('input','',p,cls);e.value=v;e.placeholder=hint;return e};
+ el('p','Nominees: separate with commas, winner first.',ed);
+ const server=input(SERVER,'Server name',el('div','',ed)),list=el('div','',ed);
+ function row(a){const r=el('div','',list,'row');input(a[0],'Emoji',r);input(a[1],'Award name',r);
+  el('button','Delete',r).onclick=()=>r.remove();input(a[2],'Winner, Second, Third',r,'n')}
+ AWARDS.forEach(row);
+ const read=()=>({server:server.value,awards:[...list.children].map(r=>[...r.querySelectorAll('input')].map(x=>x.value))});
+ const bar=el('div','',ed,'tools'),btn=(t,f)=>el('button',t,bar).onclick=f;
+ const close=()=>ed.style.display='none';
+ btn('Add award',()=>{row(['🏅','',''])});
+ btn('Preview',()=>{const d=read();try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}apply(d);close()});
+ btn('Download data.json',()=>{const d=read(),l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,1)],{type:'application/json'}));l.download='data.json';l.click();try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}});
+ btn('Discard my draft',()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
+ btn('Close',close);
+}
+$('edit').onclick=()=>{if(prompt('Passcode')===PASS)openEditor()};
+(async()=>{let d;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ if(!d)try{const r=await fetch('data.json',{cache:'no-store'});if(r.ok)d=await r.json()}catch(e){}
+ apply(d||{server:SERVER,awards:AWARDS})})();
+</script></body></html>
