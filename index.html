@@ -139,7 +139,14 @@ function openEditor(){
  btn('Discard my draft',()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
  btn('Close',close);
 }
-$('edit').onclick=()=>{if(prompt('Passcode')===PASS)openEditor()};
+$('edit').onclick=()=>{
+ const ed=$('ed');ed.replaceChildren();ed.style.display='block';clearInterval(timer);
+ el('p','Admin passcode',ed);const p=el('input','',ed);p.type='password';p.inputMode='numeric';
+ const bar=el('div','',ed,'tools'),msg=el('p','',ed);
+ const login=()=>{if(p.value.trim()!==PASS){msg.textContent='Wrong passcode. Try again.';return}
+  try{openEditor()}catch(e){msg.textContent='Editor failed to open: '+e.message}};
+ el('button','Log in',bar).onclick=login;el('button','Cancel',bar).onclick=()=>ed.style.display='none';
+ p.onkeydown=e=>{if(e.key=='Enter')login()};p.focus()};
 (async()=>{let d;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  if(!d)try{const r=await fetch('data.json',{cache:'no-store'});if(r.ok)d=await r.json()}catch(e){}
  apply(d||{server:SERVER,awards:AWARDS})})();
