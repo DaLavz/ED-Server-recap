@@ -18,10 +18,40 @@ button:disabled{opacity:.4}nav{display:flex;justify-content:space-between;positi
 .bit{position:fixed;top:-20px;width:10px;height:16px;animation:fall linear forwards;pointer-events:none}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media(prefers-reduced-motion:reduce){#in>*{animation:none}.bit{display:none}}
-#ed{position:fixed;inset:0;z-index:9;background:#fff;color:#1b1340;overflow:auto;padding:16px;display:none;text-align:left}
-#ed>*{max-width:720px;margin:0 auto 10px}input{font:inherit;padding:9px;border:2px solid #998fc4;border-radius:8px;min-width:0;width:100%}
-.row{display:grid;grid-template-columns:64px 1fr auto;gap:6px;border-bottom:2px solid #ddd;padding-bottom:12px}.row .n{grid-column:1/-1}
+#ed{position:fixed;inset:0;z-index:9;background:#000;color:#eee;color-scheme:dark;overflow:auto;padding:16px;display:none;text-align:left}
+#ed>*{max-width:720px;margin:0 auto 10px}input{font:inherit;padding:9px;background:#161616;color:#eee;border:2px solid #444;border-radius:8px;min-width:0;width:100%}
+.row{display:grid;grid-template-columns:64px 1fr auto;gap:6px;border-bottom:2px solid #333;padding-bottom:12px}.row .n{grid-column:1/-1}
 .tools{display:flex;flex-wrap:wrap;gap:8px}
+::view-transition-old(root){animation:out .9s both;mix-blend-mode:normal}
+::view-transition-new(root){animation:var(--t,t0) .9s ease-in-out both;mix-blend-mode:normal}
+@keyframes out{to{transform:scale(.85) rotate(-4deg);filter:brightness(.6)}}
+@keyframes t0{from{clip-path:circle(0 at 50% 100%)}}
+@keyframes t1{from{transform:rotate(1080deg) scale(0)}}
+@keyframes t2{from{transform:translateY(-120vh)}60%{transform:translateY(0) scale(1.2,.7)}80%{transform:translateY(-8vh) scale(.9,1.1)}}
+@keyframes t3{from{transform:translateX(120vw) skewX(-40deg)}65%{transform:translateX(-6vw) skewX(20deg)}}
+@keyframes t4{from{transform:scale(0)}50%{transform:scale(1.25,.8)}70%{transform:scale(.85,1.15)}85%{transform:scale(1.08,.95)}}
+@keyframes t5{from{clip-path:polygon(50% 50%,50% 50%,50% 50%,50% 50%)}50%{clip-path:polygon(50% -20%,80% 50%,50% 120%,20% 50%)}}
+@keyframes t6{from{transform:perspective(900px) rotateY(180deg);opacity:0;}}
+@keyframes t7{from{transform:perspective(900px) rotateX(-110deg);transform-origin:top}}
+@keyframes t8{from{clip-path:inset(0 50%)}}
+@keyframes t9{from{clip-path:inset(50% 0)}}
+@keyframes t10{from{transform:rotate(-100deg);transform-origin:bottom left}60%{transform:rotate(12deg)}80%{transform:rotate(-5deg)}}
+@keyframes t11{from{transform:scale(8) rotate(25deg);opacity:0;}}
+@keyframes t12{from{transform:translateY(110vh) rotate(40deg)}70%{transform:translateY(-6vh) rotate(-8deg)}}
+@keyframes t13{from{clip-path:circle(0 at 0 0)}}
+@keyframes t14{from{transform:scaleY(.01) scaleX(0)}50%{transform:scaleY(.01) scaleX(1)}}
+@keyframes t15{from{transform:translate(-100vw,-100vh) rotate(-720deg)}}
+@keyframes t16{from{filter:blur(40px) hue-rotate(360deg);transform:scale(1.6);opacity:0;}}
+@keyframes t17{from{clip-path:polygon(0 0,0 0,0 100%,0 100%)}}
+@keyframes t18{from{transform:skew(60deg,20deg) scale(.2);opacity:0;}}
+@keyframes t19{from{transform:translateX(-110vw)}20%{transform:translateX(-70vw) rotate(-15deg)}40%{transform:translateX(-45vw) rotate(15deg)}60%{transform:translateX(-22vw) rotate(-12deg)}80%{transform:translateX(-6vw) rotate(8deg)}}
+@keyframes t20{from{clip-path:circle(0)}30%{clip-path:circle(15%)}45%{clip-path:circle(8%)}70%{clip-path:circle(45%)}80%{clip-path:circle(35%)}}
+@keyframes t21{from{transform:scale(.05) translateY(900vh) rotate(360deg)}}
+@keyframes t22{from{clip-path:polygon(0 0,100% 0,100% 0,0 0)}60%{clip-path:polygon(0 0,100% 0,100% 100%,0 55%)}}
+@keyframes t23{from{transform:perspective(600px) translateZ(-3000px) rotateZ(540deg)}}
+.emoji{filter:drop-shadow(0 10px 0 #0003)}h2{box-shadow:0 10px 0 #0003}button:not(:disabled):hover{scale:1.05}
+.list{width:100%;text-align:left}.list div{display:flex;gap:12px;align-items:center;border-top:2px solid;padding:8px 0}
+.list span{flex:1}.list b{text-align:right;overflow-wrap:anywhere;max-width:45%}
 </style></head><body>
 <div id="bars"></div><main><div id="in"></div></main>
 <nav><button id="back">Back</button><button id="edit">Admin</button><button id="next">Next</button></nav>
@@ -66,17 +96,31 @@ function draw(){
  $('bars').replaceChildren();for(let k=0;k<=last;k++)el('i','',$('bars'),k<=i?'on':'');
  $('in').replaceChildren();$('back').disabled=!i;$('next').disabled=i==last;
  if(!i){el('div','🏆',undefined,'emoji');el('h1',`${SERVER} Awards 2026`);el('p',`${AWARDS.length} awards. No refunds.`);el('button','Start the show').onclick=()=>go(1);return}
- if(i==last){el('h1','That’s a wrap');const w=el('div','',undefined,'chips');AWARDS.forEach(a=>el('span',`${a[0]} ${names(a)[0]||'TBA'}`,w).title=a[1]);el('button','Watch again').onclick=()=>go(-last);confetti();return}
+ if(i==last){el('h1','That’s a wrap');const w=el('div','',undefined,'list');AWARDS.forEach(a=>{const r=el('div','',w);el('i',a[0],r);el('span',a[1],r);el('b',names(a)[0]||'TBA',r)});el('button','Share as photo').onclick=photo;el('button','Watch again').onclick=()=>go(-last);confetti();return}
  const a=AWARDS[i-1],n=names(a);el('div',a[0],undefined,'emoji');el('h1',a[1]);
  const box=el('div','',undefined,'chips');[...n].sort().forEach(x=>el('span',x,box));
  const btn=el('button',n.length?'Reveal the winner':'Winner to be announced');btn.disabled=!n.length;
  btn.onclick=()=>{btn.disabled=true;const roll=el('h2','');let t=0;
   timer=setInterval(()=>{roll.textContent=n[t%n.length];if(++t>18){clearInterval(timer);roll.textContent=n[0];btn.remove();box.remove();confetti()}},100)}
 }
-function go(d){const j=Math.max(0,Math.min(last,i+d));if(j!=i){i=j;draw()}}
+function go(d){const j=Math.max(0,Math.min(last,i+d));if(j==i)return;i=j;
+ document.documentElement.style.setProperty('--t','t'+(i+23)%24);
+ if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.startViewTransition(draw);else draw()}
+function photo(){
+ const c=document.createElement('canvas'),W=1080,H=260+AWARDS.length*84;c.width=W;c.height=H;
+ const x=c.getContext('2d'),f=(s,w=800)=>x.font=`${w} ${s}px 'Bricolage Grotesque',sans-serif`;
+ x.fillStyle='#2b1a6b';x.fillRect(0,0,W,H);x.textBaseline='middle';x.textAlign='center';x.fillStyle='#ffd23f';f(68);
+ x.fillText(`${SERVER} Awards 2026`,W/2,110,W-80);
+ AWARDS.forEach((a,k)=>{const y=240+k*84;x.fillStyle=k%2?'#2b1a6b':'#382586';x.fillRect(30,y-42,W-60,84);
+  x.textAlign='left';x.fillStyle='#fff';f(40);x.fillText(a[0],52,y);f(32,500);x.fillText(a[1],125,y,540);
+  x.textAlign='right';x.fillStyle='#ffd23f';f(36);x.fillText(names(a)[0]||'TBA',W-52,y,330)});
+ c.toBlob(async b=>{const file=new File([b],'server-awards.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name=='AbortError')return}}
+  const l=document.createElement('a');l.href=URL.createObjectURL(file);l.download=file.name;l.click()})
+}
 $('back').onclick=()=>go(-1);$('next').onclick=()=>go(1);
 addEventListener('keydown',e=>{if($('ed').style.display=='block')return;if(e.key=='ArrowRight')go(1);if(e.key=='ArrowLeft')go(-1)});
-const KEY='awards-draft',PASS='ilovepeace'; /* change the passcode here */
+const KEY='awards-draft',PASS='1234'; /* change the passcode here */
 function apply(d){SERVER=d.server;AWARDS=d.awards;last=AWARDS.length+1;i=0;draw()}
 function openEditor(){
  const ed=$('ed');ed.replaceChildren();ed.style.display='block';clearInterval(timer);
