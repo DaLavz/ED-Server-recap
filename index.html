@@ -120,7 +120,7 @@ function photo(){
 }
 $('back').onclick=()=>go(-1);$('next').onclick=()=>go(1);
 addEventListener('keydown',e=>{if($('ed').style.display=='block')return;if(e.key=='ArrowRight')go(1);if(e.key=='ArrowLeft')go(-1)});
-const KEY='awards-draft',PASS='1234'; /* change the passcode here */
+const KEY='awards-draft',PASS='ilovepeace'; /* change the passcode here */
 function apply(d){SERVER=d.server;AWARDS=d.awards;last=AWARDS.length+1;i=0;draw()}
 function openEditor(){
  const ed=$('ed');ed.replaceChildren();ed.style.display='block';clearInterval(timer);
